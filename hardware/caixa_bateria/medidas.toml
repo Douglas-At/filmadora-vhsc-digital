@@ -1,0 +1,44 @@
+# MEDIDAS EM MILÍMETROS. Troque os números e rode: python caixa.py
+# Tudo abaixo ainda é ESTIMATIVA. Só ponha true depois de medir TUDO com paquímetro.
+confirmado = false
+
+[pack]            # pack azul, em pé (a medida de 7 cm na vertical). Medir no ponto mais gordo.
+largura = 40.0
+altura = 70.0
+fundo = 60.0
+
+[xl4015]          # placa deitada em cima do pack
+comprimento = 60.0
+largura = 26.0
+placa = 1.6       # espessura só da placa verde/vermelha
+acima = 18.0      # da placa até o topo do componente mais alto
+abaixo = 3.0      # pontas de solda embaixo da placa
+borda_livre = 1.2 # beirada lateral sem componente (entra no trilho)
+
+[acoplador]       # lado de trás (o que tem o calombo do fio)
+largura = 48.0
+altura = 94.0
+calombo_largura = 30.0
+calombo_altura = 38.0     # só o calombo
+calombo_base = 34.0       # da beirada de baixo do acoplador até o começo do calombo
+calombo_sobe = 5.0        # quanto ele salta para fora
+saida_fio = 18.0          # pedaço reforçado do fio, abaixo do calombo
+fio = 5.0                 # largura do fio
+
+[painel]          # medir na peça comprada
+chave_x = 8.5     # furo da chave (KCD11 costuma ser 13,5 x 8,5)
+chave_y = 13.5
+chave_moldura_x = 10.5
+chave_moldura_y = 15.0
+chave_fundo = 18.0
+carga_furo = 11.0 # jack P4 fêmea de painel
+carga_porca = 14.0
+carga_fundo = 21.0
+
+[caixa]
+parede = 2.4
+tampa = 3.0
+folga_pack = 1.5  # folga total em cada direção
+parafuso = 2.6    # furo para M3 morder no plástico
+folga_peca = 0.3  # entre tampa e caixa
+subir_max = 16.0  # MEDIR: espaço livre acima do acoplador, até o visor

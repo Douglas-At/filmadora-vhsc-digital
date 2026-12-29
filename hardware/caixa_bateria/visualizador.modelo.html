@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Bateria da filmadora 3D</title>
+<meta name="claude:search" content="Modelo 3D interativo de uma caixa de bateria impressa, montada atrás de uma filmadora JVC GR-AX700. A pessoa gira, desmonta, vê o interior em raio-x e acompanha o caminho da energia ao usar e ao carregar. Visual cinza-claro com caixa dourada. Também: vista explodida, visualizador CAD, maquete.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dcdad6,#1d1c1b);--ink:light-dark(#171615,#f1eee8);--mut:light-dark(#55514b,#b5afa5);--gold:light-dark(#e3b341,#e3b341);--red:light-dark(#c4162a,#ff6b76);--pan:light-dark(#fff,#2b2927);--line:light-dark(#b9b5ae,#4a4642)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+header,.ctl,section{padding-inline:max(16px,4vw);max-width:1320px;margin-inline:auto}
+header{padding-top:20px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:8px 0 0;color:var(--mut);max-width:68ch}
+#palco{position:relative;height:clamp(380px,64vh,720px);overflow:hidden}
+#palco canvas{display:block;touch-action:none;cursor:grab}
+#rot span{position:absolute;left:0;top:0;padding:2px 9px;border-radius:4px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+#rot span.foco{background:var(--red);color:light-dark(#fff,#171615)}
+#rot svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rot line{stroke:var(--ink);stroke-width:1.2}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);padding:24px;text-align:center}
+.ctl{display:grid;gap:12px;padding-bottom:28px}
+.lin{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+button{font:600 16px Archivo,Arial,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#171615}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+input{accent-color:var(--red)}input[type=checkbox]{width:20px;height:20px}
+input[type=range]{width:min(320px,46vw)}
+#leg{margin:0;min-height:3.1em;max-width:75ch;font-size:17px}
+.fundo{background:var(--pan)}
+section{padding-block:clamp(28px,4vw,52px)}
+h2{font-size:26px;line-height:1.15;margin:0 0 14px;font-weight:800}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px 56px}
+li{margin-bottom:9px;max-width:66ch}ol,ul{padding-left:1.3em;margin:0}
+.av{background:var(--gold);color:#171615}
+</style></head><body>
+<header><h1>Bateria portátil da GR-AX700</h1>
+<p id="sub">Arraste para girar, role ou pince para aproximar. A câmera é uma maquete feita pelas fotos.</p></header>
+<div id="palco"><div id="msg">Carregando o modelo 3D…</div><div id="rot"></div></div>
+<div class="ctl">
+<div class="lin" id="cenas"></div>
+<p id="leg" aria-live="polite"></p>
+<div class="lin">
+<label for="ab">Desmontar <input id="ab" type="range" min="0" max="100" value="0"></label>
+<label for="vc"><input id="vc" type="checkbox" checked>Câmera</label>
+<label for="vt"><input id="vt" type="checkbox" checked>Tampa</label>
+<label for="vr"><input id="vr" type="checkbox">Caixa transparente</label>
+<label for="ve"><input id="ve" type="checkbox">Visor levantado</label>
+</div></div>
+
+<div class="fundo"><section class="duas">
+<div><h2>Como carregar</h2><ol>
+<li>Desligue a chave no teto da caixa.</li>
+<li>Encaixe o plugue do carregador do pack no furo redondo ao lado da chave. Não precisa abrir nem tirar a caixa da câmera.</li>
+<li>Espere a luz do carregador indicar o fim, tire o plugue e ligue a chave para filmar.</li></ol>
+<p>Antes da primeira carga, confira a etiqueta do carregador: a saída tem que ser 12,6 V. A entrada antiga da câmera e o carregador JVC não carregam este pack.</p></div>
+<div><h2>Por onde passa a energia</h2><ul>
+<li><b>Usando:</b> pack → fusível de 3 A → chave → XL4015 (baixa para 6,3 V) → acoplador → câmera.</li>
+<li><b>Carregando:</b> carregador → entrada → fusível → pack. A chave desligada deixa o XL4015 e a câmera fora do circuito.</li>
+<li><b>Encaixe:</b> o acoplador original prende na câmera. A caixa fica colada e parafusada nas costas dele.</li></ul></div>
+</section></div>
+
+<div class="av"><section class="duas">
+<div><h2>O que o mock mostrou</h2><ul>
+<li>A caixa fica rente à borracha do visor. A distância real precisa ser medida, com o visor deitado e levantado.</li>
+<li>Ela sai mais para trás do que a borracha. Com o olho no visor, pode encostar no rosto; levantar o visor deve ajudar.</li>
+<li>Ela passa um pouco do topo da câmera, perto do passador da alça.</li></ul></div>
+<div><h2>Medir antes de imprimir</h2><ul>
+<li>Pack: largura, altura e fundo no ponto mais gordo.</li>
+<li>XL4015: placa, altura dos componentes e beirada livre.</li>
+<li>Costas do acoplador: tamanho, calombo e fio.</li>
+<li>Câmera: distância do acoplador até o visor e até o passador da alça.</li>
+<li>Chave e entrada de carga, já compradas.</li></ul></div>
+</section></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const D=/*DADOS*/null, $=i=>document.getElementById(i), T=window.THREE;
+if(D.rascunho)$('sub').textContent+=` Caixa de ${D.tam[0]} × ${D.tam[1]} × ${D.tam[2]} mm em rascunho, com medidas estimadas: ainda não encomende.`;
+const CENAS=[
+ {id:'camera',n:'Na câmera',ab:0,cam:1,tampa:1,raio:0,pos:[150,235,330],alvo:[12,42,-35],rot:['caixa','chave','carga','visor','rec'],
+  t:'A caixa no lugar da bateria. Chave e entrada de carga ficam no teto, do lado esquerdo, longe do REC e da mão.'},
+ {id:'raiox',n:'Por dentro',ab:0,cam:0,tampa:0,raio:1,flu:'uso',pos:[-190,155,215],alvo:[0,50,25],rot:['pack','placa','fusivel','chave','carga','acoplador'],
+  t:'Pack em pé embaixo, XL4015 deitado em trilhos em cima. As bolinhas seguem o fio positivo, do pack até a câmera.'},
+ {id:'desmontado',n:'Desmontado',ab:100,cam:1,tampa:1,raio:0,pos:[-430,260,390],alvo:[0,40,60],rot:['acoplador','caixa','pack','placa','tampa'],
+  t:'Tudo entra por trás: primeiro a caixa presa ao acoplador, depois o pack e a placa, por fim a tampa com 2 parafusos.'},
+ {id:'carregar',n:'Carregar',ab:0,cam:1,tampa:1,raio:1,flu:'carga',pos:[-190,250,215],alvo:[-5,80,15],rot:['carga','chave','pack','plugue'],
+  t:'Chave desligada, plugue no furo redondo do teto. As bolinhas vão do carregador para o pack.'}];
+$('cenas').innerHTML=CENAS.map(c=>`<button id="c-${c.id}" aria-pressed="false">${c.n}</button>`).join('');
+
+let gl;try{T.ColorManagement.legacyMode=false;gl=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('msg').textContent='Não consegui abrir o 3D: '+(T?'este navegador está sem WebGL.':'a biblioteca não carregou, confira a internet.')}
+if(gl){
+$('msg').remove();
+const palco=$('palco'),cena=new T.Scene(),cam=new T.PerspectiveCamera(32,1,1,3000);
+gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;palco.prepend(gl.domElement);
+const orb=new T.OrbitControls(cam,gl.domElement);orb.enableDamping=true;orb.minDistance=90;orb.maxDistance=1100;
+cena.add(new T.HemisphereLight(0xffffff,0x8a8580,.75));
+const sol=new T.DirectionalLight(0xffffff,.85);sol.position.set(-160,330,220);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.bias=-.0006;sol.shadow.normalBias=.6;
+Object.assign(sol.shadow.camera,{left:-260,right:260,top:260,bottom:-260,far:900});cena.add(sol);
+const l2=new T.DirectionalLight(0xffffff,.35);l2.position.set(200,80,-200);cena.add(l2);
+const chao=new T.Mesh(new T.PlaneGeometry(2000,2000),new T.ShadowMaterial({opacity:.22}));chao.rotation.x=-Math.PI/2;chao.position.y=-12.5;chao.receiveShadow=true;cena.add(chao);
+
+const mat=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.6,metalness:.05,...o});
+const add=(g,geo,m,x=0,y=0,z=0)=>{const k=new T.Mesh(geo,m);k.position.set(x,y,z);k.castShadow=k.receiveShadow=true;g.add(k);return k};
+const cx=(g,m,a,b)=>add(g,new T.BoxGeometry(b[0]-a[0],b[1]-a[1],b[2]-a[2]),m,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);
+const cil=(g,m,r,h,x,y,z,eixo='y',r2=r)=>{const k=add(g,new T.CylinderGeometry(r,r2,h,40),m,x,y,z);if(eixo=='z')k.rotation.x=Math.PI/2;if(eixo=='x')k.rotation.z=Math.PI/2;return k};
+// bloco de cantos redondos: contorno em XY, esticado de z0 a z1
+const red=(g,m,x0,y0,x1,y1,z0,z1,r=6,ch=2)=>{const s=new T.Shape();x0+=ch;y0+=ch;x1-=ch;y1-=ch;r=Math.max(.1,r-ch);
+ s.moveTo(x0+r,y0);s.lineTo(x1-r,y0);s.quadraticCurveTo(x1,y0,x1,y0+r);s.lineTo(x1,y1-r);s.quadraticCurveTo(x1,y1,x1-r,y1);s.lineTo(x0+r,y1);s.quadraticCurveTo(x0,y1,x0,y1-r);s.lineTo(x0,y0+r);s.quadraticCurveTo(x0,y0,x0+r,y0);
+ return add(g,new T.ExtrudeGeometry(s,{depth:z1-z0-2*ch,bevelSize:ch,bevelThickness:ch,bevelSegments:4,curveSegments:10}),m,0,0,z0+ch)};
+const texto=(g,t,cor,w,h,p,ry=0,fonte='800 90px Archivo,Arial')=>{const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const q=c.getContext('2d');q.fillStyle=cor;q.textAlign='center';q.textBaseline='middle';q.font=fonte;const k=Math.min(1,490/q.measureText(t).width);q.translate(256,c.height/2);q.scale(k,k);q.fillText(t,0,0);
+ const x=new T.CanvasTexture(c);x.encoding=T.sRGBEncoding;const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:x,transparent:true}));m.position.set(...p);m.rotation.y=ry;g.add(m)};
+
+/* ---------- maquete da câmera: proporções pelas fotos e pelas medidas do manual (112 × 112 × 209 mm) ---------- */
+const C=new T.Group();cena.add(C);
+const pt=mat(0x34363a),pt2=mat(0x222326,{roughness:.8}),aco=mat(0x9b9791,{metalness:.8,roughness:.3}),ver=mat(0xd01228),brilho=mat(0x0c0d10,{roughness:.15}),ouro=0;
+red(C,pt,-30,-12,25,100,-176,-14,7,3);                 // metade da fita
+red(C,pt,-35,-9,-20,96,-166,-30,6,5);                  // tampa da fita, abaulada
+red(C,pt,22,-12,66,92,-166,-72,14,4);                  // metade da lente
+red(C,pt,22,-12,66,60,-80,-14,9,3);                    // bloco das tomadas
+red(C,pt2,26,-10,44,60,-20,-4,6,3);                    // coluna de borracha ao lado da bateria
+cil(C,aco,26,20,43,64,-174,'z');cil(C,pt2,24,2,43,64,-184.5,'z');cil(C,mat(0x1b1840,{roughness:.08,metalness:.4}),15,2,43,64,-185.5,'z'); // lente
+red(C,mat(0xe9e6da,{roughness:.2,transparent:true,opacity:.85}),-19,77,18,99,-186,-174,4,2);   // luz
+red(C,brilho,-13,46,13,64,-177.5,-174,3,1);red(C,mat(0x3a3b3e,{roughness:.95}),-18,-8,17,18,-179,-174,5,1.5); // sensor, microfone
+texto(C,'JVC','#d9b45a',22,8,[0,71,-176.4],Math.PI);
+cil(C,pt2,16,5,-37,55,-148,'x');cil(C,pt,7,6.5,-37.4,55,-148,'x');   // dial
+cx(C,brilho,[-35.8,42,-112],[-35,66,-72]);
+texto(C,'JVC','#d9b45a',32,12,[-35.3,15,-66],-Math.PI/2);texto(C,'Compact VHS','#d8cda8',46,8,[-35.3,84,-72],-Math.PI/2,'italic 600 60px Archivo,Arial');
+cil(C,pt2,9,5,58,38,-13,'z');cil(C,ver,5,8,58,38,-11,'z');            // REC
+{const a=new T.CatmullRomCurve3([[64,30,-150],[82,34,-125],[86,34,-90],[80,34,-55],[64,30,-34]].map(p=>new T.Vector3(...p)));   // alça da mão
+ const n=40,g=new T.BufferGeometry(),v=[];for(let i=0;i<n;i++){const p=a.getPoint(i/n),q=a.getPoint((i+1)/n),h=17;v.push(p.x,p.y-h,p.z,q.x,q.y-h,q.z,q.x,q.y+h,q.z,p.x,p.y-h,p.z,q.x,q.y+h,q.z,p.x,p.y+h,p.z)}
+ g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();add(C,g,mat(0x303134,{side:2,roughness:1}))}
+{const k=add(C,new T.TorusGeometry(6,1.6,8,24),pt2,0,101,-17);k.scale.set(1.4,.8,1)}   // passador da alça
+const cont=mat(0xd8b45c,{metalness:.8,roughness:.3});cx(C,cont,[-16,20,-14],[-11,26,-13.2]);cx(C,cont,[11,20,-14],[16,26,-13.2]);
+const V=new T.Group();V.position.set(47,80,-62);C.add(V);             // visor, gira em torno da dobradiça
+red(V,pt,-15,-17,16,18,-6,52,7,3);cil(V,pt2,13.5,18,0,0,60,'z');cil(V,pt,16,9,0,0,70,'z');
+{const k=add(V,new T.CylinderGeometry(20,15.5,19,48,1,true),mat(0x1a1b1c,{side:2,roughness:.95}),0,0,83);k.rotation.x=Math.PI/2}
+cil(V,mat(0x31405a,{roughness:.1}),11,1,0,0,75.5,'z');
+[0xc92a2a,0x3b6fd0,0x2f9a4a].forEach((c,i)=>cx(V,mat(c),[16,-6,18+i*5],[16.3,7,21+i*5]));
+
+/* ---------- peças vindas do modelo ---------- */
+const P=D.pecas,G={},grupo=(n,...e)=>{const g=G[n]=new T.Group();g.userData.e=new T.Vector3(...e);cena.add(g);return g};
+const solido=(g,v,m)=>{const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(v,3));b.computeVertexNormals();const k=add(g,b,m);
+ g.add(new T.LineSegments(new T.EdgesGeometry(b,28),new T.LineBasicMaterial({color:0x4d3a08,transparent:true,opacity:.55})));return k};
+const mCx=mat(0xe3b341,{side:2,roughness:.55}),mTp=mat(0xf0c866,{side:2,roughness:.55});
+const ac=grupo('acoplador',0,0,45),[a0,a1]=D.acoplador;
+red(ac,mat(0x55575a),a0[0],a0[1],a1[0],a1[1],a0[2],a1[2],3,1);
+{const [b0,b1]=P.calombo;red(ac,mat(0x3a3c3f),b0[0],b0[1],b1[0],b1[1],a1[2]-1,b1[2],12,1)}
+const ca=grupo('caixa',0,0,95);solido(ca,D.caixa,mCx);
+const tp=grupo('tampa',0,0,225);solido(tp,D.tampa,mTp);
+const pk=grupo('pack',0,0,170);
+{const [a,b]=P.pack,w=(b[0]-a[0])/2,d=(b[2]-a[2])/3,r=Math.min(w,d)/2,azul=mat(0x1f7fe0,{roughness:.35});   // 3S2P: 2 x 3 células em pé
+ for(let i=0;i<2;i++)for(let j=0;j<3;j++)cil(pk,azul,r,b[1]-a[1],a[0]+w*(i+.5),(a[1]+b[1])/2,a[2]+d*(j+.5));
+ cx(pk,azul,[a[0]+w/2,a[1]+.2,a[2]],[b[0]-w/2,b[1]-.2,b[2]]);cx(pk,azul,[a[0],a[1]+.2,a[2]+d/2],[b[0],b[1]-.2,b[2]-d/2])}
+const pl=grupo('placa',0,0,170);
+{const [a,b]=P.placa,[c,e]=P.componentes,y=b[1],h=e[1]-y,m=(a[0]+b[0])/2,z=k=>a[2]+(b[2]-a[2])*k,bo=mat(0x1b62c4),al=mat(0xc9ccd0,{metalness:.7,roughness:.3});
+ cx(pl,mat(0xb3202a),a,b);
+ cx(pl,bo,[m-8,y,a[2]+1],[m+8,y+10,a[2]+9]);cx(pl,bo,[m-8,y,b[2]-9],[m+8,y+10,b[2]-1]);
+ for(const k of[-4,4])for(const q of[a[2]+5,b[2]-5])cil(pl,al,2,.6,m+k,y+10.1,q);
+ cil(pl,al,4,10,m-6,y+5,z(.25));cil(pl,al,4,10,m+6,y+5,z(.78));
+ const t=add(pl,new T.TorusGeometry(h*.34,h*.16,12,30),mat(0xc9772b,{metalness:.5,roughness:.35}),m+4,y+h/2,z(.36));t.rotation.y=.35;
+ cx(pl,pt2,[m-5,y,z(.52)],[m+5,y+4,z(.68)]);cx(pl,bo,[m-10,y,z(.42)],[m-5,y+9,z(.58)])}
+const fu=grupo('fusivel',0,0,170);
+{const [a,b]=P.fusivel,r=(b[0]-a[0])/2,x=a[0]+r,y=a[1]+r,z=(a[2]+b[2])/2,L=b[2]-a[2];cil(fu,mat(0xf4f1ea,{transparent:true,opacity:.75}),r*.8,L*.7,x,y,z,'z');for(const s of[-1,1])cil(fu,aco,r*.9,L*.2,x,y,z+s*L*.38,'z')}
+const pn=grupo('painel',0,0,95);let tecla;
+{const [a,b]=P.chave,X=(a[0]+b[0])/2,Z=(a[2]+b[2])/2;cx(pn,pt2,a,b);cx(pn,pt2,[a[0]-1,b[1],a[2]-.8],[b[0]+1,b[1]+1.2,b[2]+.8]);
+ tecla=cx(pn,ver,[a[0]+1,b[1]+.4,a[2]+1],[b[0]-1,b[1]+3,b[2]-1]);
+ const [c,e]=P.entrada_carga,x=(c[0]+e[0])/2,z=(c[2]+e[2])/2,r=(e[0]-c[0])/2;
+ cil(pn,mat(0x2a7d3c),r*.95,e[1]-c[1],x,(c[1]+e[1])/2,z);
+ const an=add(pn,new T.RingGeometry(3.2,r+1.2,40),mat(0x2a7d3c,{side:2}),x,e[1]+.9,z);an.rotation.x=-Math.PI/2;
+ const pr=cil(pn,mat(0x050505),3.2,.3,x,e[1]+.7,z);cil(pn,aco,.9,3,x,e[1]+.6,z);pr.castShadow=false}
+const J=P.entrada_carga,jx=(J[0][0]+J[1][0])/2,jz=(J[0][2]+J[1][2])/2,jt=J[1][1];
+const pg=grupo('plugue',0,0,0);
+cil(pg,aco,2.7,10,0,2,0);cil(pg,pt2,5.5,24,0,18,0);cil(pg,pt2,3,12,0,35,0,'y',4.5);
+{const k=new T.CatmullRomCurve3([[0,38,0],[0,60,-2],[14,80,-6],[60,88,-30],[140,55,-60],[200,-60,-85],[300,-119,-100]].map(p=>new T.Vector3(...p)));add(pg,new T.TubeGeometry(k,80,2,10),pt2)}
+
+/* ---------- fios (só com a caixa fechada) ---------- */
+const F=grupo('fios',0,0,0),v3=p=>new T.Vector3(...p);
+const meio=n=>P[n][0].map((q,i)=>(q+P[n][1][i])/2),[fx,fy]=meio('fusivel'),fz0=P.fusivel[0][2],fz1=P.fusivel[1][2],[chx,,chz]=meio('chave'),chy=P.chave[0][1],[plx]=meio('placa'),ply=P.placa[1][1]+9,pz0=P.placa[0][2],pz1=P.placa[1][2],pt0=P.pack[1][1],cb=P.calombo;
+const no=[fx,fy+1,fz0-5];                                        // emenda: fusível → chave e → entrada de carga
+const packFus=[[fx+1,pt0-6,12],[fx,pt0+3,13],[fx-3,fy+4,24],[fx-3.5,fy+5,48],[fx,fy+3,fz1],[fx,fy,fz1-3]];
+const fus=[[fx,fy,fz1-3],[fx,fy,fz0],no],cg=[no,[jx,J[0][1]-4,jz-2],[jx,J[0][1],jz]];
+const chv=[no,[chx-1,chy-5,chz+3],[chx-1,chy,chz]],ent=[[chx+2,chy,chz],[chx+3,chy-4,chz+8],[plx-9,ply+3,40],[plx-7,ply+3,pz1-10],[plx-4,ply,pz1-5]];
+const sai=[[plx-4,ply,pz0+5],[plx-10,ply-2,pz0+6],[fx+2,P.placa[0][1]-4,10],[cb[0][0]-3,cb[1][1]+1,3],[cb[0][0]-3.5,cb[0][1]+8,2.5],[cb[0][0]-2,cb[0][1]-13,2.5],[-4,cb[0][1]-16,2.5],[0,cb[0][1]-6,2.5],[0,cb[0][1]+3,2]];
+const curva=p=>new T.CatmullRomCurve3(p.map(v3),false,'centripetal'),fio=(p,c,r=.9)=>add(F,new T.TubeGeometry(curva(p),60,r,8),mat(c,{roughness:.4}));
+[packFus,fus,cg,chv,ent].forEach(p=>fio(p,0xd01228));fio(sai,0xf07c1c);
+const neg=p=>p.map(q=>[q[0]+1.9,q[1]-.4,q[2]+1.6]);
+fio([[fx+4,pt0-6,12],[fx+4,pt0+4,14],[plx-7,P.placa[0][1]-2.2,22],[plx-7,P.placa[0][1]-2.2,pz1-3],[plx+4,ply,pz1-5]],0x141414);fio(neg(sai),0x141414);fio([[fx+4,pt0+4,14],[jx+5,J[0][1]-6,jz-3],[jx+3,J[0][1],jz]],0x141414);
+const rota={uso:[...packFus,...fus.slice(1),...chv.slice(1),...ent,...sai],carga:[...cg].reverse().concat([...fus].reverse().slice(1),[...packFus].reverse().slice(1))};
+for(const k in rota)rota[k]=curva(rota[k].filter((p,i,a)=>!i||v3(p).distanceTo(v3(a[i-1]))>.2));
+const bol=[...Array(12)].map(()=>{const k=new T.Mesh(new T.SphereGeometry(1.8,14,14),new T.MeshBasicMaterial({color:0xff2d46,depthTest:false}));k.renderOrder=9;cena.add(k);return k});
+
+/* ---------- rótulos ---------- */
+const topo=(n,g)=>{const [a,b]=P[n];return[g,[(a[0]+b[0])/2,b[1],(a[2]+b[2])/2]]},B=D.tam;
+const R={caixa:['Caixa impressa','caixa',[-B[0]/2,45,45],-1],tampa:['Tampa','tampa',[0,60,B[2]],1],acoplador:['Acoplador','acoplador',[a0[0],a1[1]*.8,-7],-1],pack:['Pack 3S2P','pack',[P.pack[0][0],30,P.pack[1][2]-10],-1],placa:['XL4015','placa',[P.placa[1][0]-4,P.placa[1][1]+4,45],1],
+ fusivel:['Fusível 3 A',...topo('fusivel','fusivel'),-1],chave:['Chave liga/desliga',...topo('chave','painel'),-1],carga:['Entrada de carga',...topo('entrada_carga','painel'),1],visor:['Visor',null,[62,88,10],1],rec:['Botão REC',null,[58,38,-8],1],plugue:['Carregador 12,6 V','plugue',[0,22,0],1]};
+const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');$('rot').append(svg);
+for(const k in R){const s=document.createElement('span');s.textContent=R[k][0];if(k=='carga')s.className='foco';const l=document.createElementNS(NS,'line');$('rot').append(s);svg.append(l);R[k].s=s;R[k].l=l}
+const quer=matchMedia('(prefers-reduced-motion:reduce)'),q3=new T.Vector3();
+let at=CENAS[0],W=1,H=1,abre=0,anda=null,viz=0,plug=0;
+function rotulos(){const pos=[];
+ for(const k in R){const r=R[k],g=r[1]&&G[r[1]],on=at.rot.includes(k)&&(!g||g.visible)&&!((k=='visor'||k=='rec')&&!C.visible);
+  r.s.hidden=!on;r.l.style.display=on?'':'none';if(!on)continue;
+  q3.set(...r[2]);if(g)q3.add(g.position);if(k=='visor')V.localToWorld(q3.set(15,6,50));
+  q3.project(cam);pos.push({r,x:(q3.x+1)*W/2,y:(1-q3.y)*H/2})}
+ for(const l of[-1,1]){const m=pos.filter(p=>p.r[3]==l).sort((a,b)=>a.y-b.y);let y=8;
+  for(const p of m){const w=p.r.s.offsetWidth,h=p.r.s.offsetHeight,x=Math.max(8,Math.min(W-w-8,l<0?p.x-w-34:p.x+34));y=Math.min(H-h-8,Math.max(y,p.y-h/2-12));
+   p.r.s.style.transform=`translate(${x}px,${y}px)`;const e={x1:l<0?x+w:x,y1:y+h/2,x2:p.x,y2:p.y};for(const a in e)p.r.l.setAttribute(a,e[a]);y+=h+6}}}
+function aplica(){const e=abre/100;for(const n in G)if(n!='plugue')G[n].position.copy(G[n].userData.e).multiplyScalar(e);
+ const raio=$('vr').checked;for(const m of[mCx,mTp]){if(m.transparent!=raio)m.needsUpdate=true;m.transparent=raio;m.opacity=raio?.2:1;m.depthWrite=!raio}
+ C.visible=$('vc').checked;tp.visible=$('vt').checked;F.visible=abre<2;pg.visible=at.id=='carregar';}
+const mede=(c)=>{const p=v3(c.pos),t=v3(c.alvo),k=Math.max(1,1.15/(W/H));return[p.sub(t).multiplyScalar(k).add(t),t]};
+function vai(c,ja){at=c;for(const k of CENAS)$('c-'+k.id).setAttribute('aria-pressed',k==c);$('leg').textContent=c.t;
+ $('vc').checked=c.cam;$('vt').checked=c.tampa;$('vr').checked=c.raio;tecla.rotation.x=c.id=='carregar'?.16:-.16;
+ const [p,t]=mede(c);anda={t0:performance.now(),d:ja||quer.matches?1:900,p0:cam.position.clone(),p1:p,a0:orb.target.clone(),a1:t,e0:abre,e1:c.ab};plug=performance.now()}
+for(const c of CENAS)$('c-'+c.id).onclick=()=>vai(c);
+$('ab').oninput=()=>{anda=null;abre=+$('ab').value;aplica()};for(const i of['vc','vt','vr'])$(i).onchange=aplica;
+orb.addEventListener('start',()=>{if(anda){abre=anda.e1;$('ab').value=abre;aplica()}anda=null});
+const roP=new ResizeObserver(()=>{W=palco.clientWidth;H=palco.clientHeight;gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();if(!viz){viz=1;vai(CENAS.find(c=>'#'+c.id==location.hash)||at,1)}});roP.observe(palco);
+gl.setAnimationLoop(t=>{
+ if(anda){const k=Math.min(1,(t-anda.t0)/anda.d),s=Math.max(0,k*k*(3-2*k));cam.position.lerpVectors(anda.p0,anda.p1,s);orb.target.lerpVectors(anda.a0,anda.a1,s);abre=anda.e0+(anda.e1-anda.e0)*s;$('ab').value=abre;aplica();if(k>=1)anda=null}
+ const alvo=$('ve').checked?-1.05:0;V.rotation.x+=(alvo-V.rotation.x)*(quer.matches?1:.12);
+ const d=quer.matches?0:Math.max(0,1-(t-plug-500)/900);pg.position.set(jx,jt+45*d*d,jz);
+ const c=at.flu&&F.visible&&rota[at.flu];bol.forEach((b,i)=>{b.visible=!!c;if(c)c.getPointAt((i/bol.length+(quer.matches?0:t/9000))%1,b.position)});
+ orb.update();cam.updateMatrixWorld();gl.render(cena,cam);rotulos()});
+}}
+</script></body></html>

@@ -1,0 +1,28 @@
+# gravações e registros
+capturas/
+*.mkv
+*.mp4
+*.wav
+*.log
+
+# saída gerada pelo modelo 3D (rode caixa.py)
+hardware/caixa_bateria/saida/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# segredos
+.env
+*.jks
+*.pem
+*.key
