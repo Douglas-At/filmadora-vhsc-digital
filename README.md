@@ -6,6 +6,8 @@ Uma JVC GR-AX700 de fita, gravando no celular e funcionando com bateria de líti
 |---|---|
 | ![Frente da JVC GR-AX700](fotos/camera-frente.jpg) | ![Árvore de Natal filmada pela câmera](fotos/vlog-arvore.jpg) |
 
+**▶ Demonstração:** [primeiro passeio com a câmera na rua](https://youtu.be/SlaPKYz18NE) (6 min 51 s, com legenda).
+
 **Estado (29/12/2026):** funciona na rua, com celular e bateria. A caixa 3D da bateria ainda é rascunho.
 
 ## Como funciona
