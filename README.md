@@ -8,7 +8,7 @@ Uma JVC GR-AX700 de fita, gravando no celular e funcionando com bateria de líti
 
 **▶ Demonstração:** [primeiro passeio com a câmera na rua](https://youtu.be/SlaPKYz18NE) (6 min 51 s, com legenda).
 
-**Estado (29/12/2026):** funciona na rua, com celular e bateria. A caixa 3D da bateria ainda é rascunho.
+**Estado (29/12/2026):** funciona na rua, com celular e bateria. O projeto continua: [veja as próximas fases](#fases-do-projeto).
 
 ## Como funciona
 
@@ -127,13 +127,18 @@ python visualizar.py   # visualizador 3D para o navegador
 
 Isto é o registro do que funcionou para mim, não um projeto certificado.
 
-## Próximos passos
+## Fases do projeto
 
-- [ ] Medir as peças e imprimir a caixa
-- [ ] Medir a autonomia real da bateria
-- [ ] Usar o celular como visor (o da segunda câmera está sem imagem)
-- [ ] Gravador próprio com ESP32-P4 e TVP5150, sem depender do celular
-- [ ] Colocar tudo no compartimento da fita
+| Fase | O que é | Situação |
+|---|---|---|
+| 1 | Gravar no PC | pronta |
+| 2 | Sair na rua com celular e bateria | funcionando |
+| 3 | Caixa 3D da bateria, com chave e entrada de carga | **em andamento** |
+| 4 | Celular como visor, porque o da câmera está sem imagem | a fazer |
+| 5 | Gravador próprio com ESP32-P4 e TVP5150, sem celular | a fazer |
+| 6 | Tudo dentro do compartimento da fita | a fazer |
+
+Cada fase vai ser registrada aqui, com fotos e com o que der errado. Para acompanhar, clique em **Watch** ou deixe uma estrela no repositório.
 
 ## Licença
 
