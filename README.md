@@ -8,7 +8,7 @@ Uma JVC GR-AX700 de fita, gravando no celular e funcionando com bateria de líti
 
 **▶ Demonstração:** [primeiro passeio com a câmera na rua](https://youtu.be/SlaPKYz18NE) (6 min 51 s, com legenda).
 
-**Estado (29/12/2026):** funciona na rua, com celular e bateria. O projeto continua: [veja as próximas fases](#fases-do-projeto).
+**Estado (dezembro de 2026):** V1 pronta e V1.5 funcionando na rua. A EasyCap é só o começo: o objetivo é um gravador próprio, com ESP32-P4-NANO, dentro da câmera. [Veja o roteiro](#roteiro-da-v1-à-v3).
 
 ## Como funciona
 
@@ -127,18 +127,34 @@ python visualizar.py   # visualizador 3D para o navegador
 
 Isto é o registro do que funcionou para mim, não um projeto certificado.
 
-## Fases do projeto
+## Roteiro: da V1 à V3
 
-| Fase | O que é | Situação |
-|---|---|---|
-| 1 | Gravar no PC | pronta |
-| 2 | Sair na rua com celular e bateria | funcionando |
-| 3 | Caixa 3D da bateria, com chave e entrada de carga | **em andamento** |
-| 4 | Celular como visor, porque o da câmera está sem imagem | a fazer |
-| 5 | Gravador próprio com ESP32-P4 e TVP5150, sem celular | a fazer |
-| 6 | Tudo dentro do compartimento da fita | a fazer |
+A EasyCap provou que a ideia funciona, mas ela entrega o vídeo já comprimido e depende de um PC ou celular. As próximas versões trocam essa parte por um gravador próprio.
 
-Cada fase vai ser registrada aqui, com fotos e com o que der errado. Para acompanhar, clique em **Watch** ou deixe uma estrela no repositório.
+| Versão | O que é | Equipamentos | Situação |
+|---|---|---|---|
+| **V1** | Gravar no PC e digitalizar as fitas | EasyCap, cabo RCA, ffmpeg | pronta |
+| **V1.5** | Levar para a rua | celular Android, OTG, pack 18650 3S, XL4015, caixa 3D | funcionando; falta a caixa |
+| **V2** | Gravador próprio, sem PC nem celular | ESP32-P4-NANO, TVP5150, microSD | a fazer |
+| **V3** | A V2 dentro do compartimento da fita | tudo da V2, sem o mecanismo da fita | a fazer |
+
+### V2: o gravador próprio
+
+```
+VIDEO ── TVP5150 (vídeo analógico → digital) ──┐
+                                               ├── ESP32-P4-NANO ── microSD
+AUDIO ── ES8311 (já vem na placa) ─────────────┘
+```
+
+- **Por que o ESP32-P4:** tem entrada de vídeo paralela e compressão H.264 em hardware.
+- **Meta:** gravar 720×480 entrelaçado sem perda. São cerca de 21 MB/s, e ainda preciso testar se o cartão aguenta. O plano B é H.264 a 20 Mbit/s.
+- **Parte difícil:** fazer o TVP5150 conversar com o ESP32-P4. Não encontrei driver pronto.
+
+### V3: tudo dentro da câmera
+
+A ideia é tirar o mecanismo da fita, colocar o gravador no lugar e usar o botão REC original. Antes disso, todas as fitas precisam estar digitalizadas, porque a câmera deixa de tocá-las.
+
+Cada versão vai ganhar um post e os arquivos aqui. Para acompanhar, clique em **Watch**.
 
 ## Licença
 
