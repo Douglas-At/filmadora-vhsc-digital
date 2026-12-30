@@ -148,7 +148,7 @@ AUDIO ── ES8311 (já vem na placa) ─────────────�
 
 - **Por que o ESP32-P4:** tem entrada de vídeo paralela e compressão H.264 em hardware.
 - **Meta:** gravar 720×480 entrelaçado sem perda. São cerca de 21 MB/s, e ainda preciso testar se o cartão aguenta. O plano B é H.264 a 20 Mbit/s.
-- **Parte difícil:** fazer o TVP5150 conversar com o ESP32-P4. Não encontrei driver pronto.
+- **Parte difícil:** fazer o TVP5150 conversar com o ESP32-P4. O software da Espressif não traz o driver pronto.
 
 ### V3: tudo dentro da câmera
 
